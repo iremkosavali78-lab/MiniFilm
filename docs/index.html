@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018"><meta name="description" content="MiniFilm film ve dizi kataloğu">
+<title>MiniFilm — Film ve Dizi</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--muted:#aaaaba;--accent:#e50914;--line:#292938}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,sans-serif}
+header{position:sticky;top:0;background:#101018ed;border-bottom:1px solid var(--line);z-index:2}
+nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:18px}.logo{font-size:25px;font-weight:900}.logo span{color:var(--accent)}nav a{color:#ddd;text-decoration:none}.spacer{flex:1}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1100px;margin:auto;padding:28px 20px}.hero{padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,#321016,#171722 65%);margin-bottom:25px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 10px}.hero p{color:#ddd;margin:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:190px}
+input,select{padding:12px;border:1px solid var(--line);border-radius:9px;background:#101019;color:white;width:100%}
+h2{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.poster{height:220px;display:grid;place-items:center;background:linear-gradient(145deg,#303044,#171722);font-size:48px}
+.poster img{width:100%;height:100%;object-fit:cover}.info{padding:12px}.info strong{display:block}.tag{font-size:12px;color:var(--muted)}
+.watch{margin-top:10px;width:100%;text-align:center}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:30px}.hint{font-size:13px;color:var(--muted)}
+@media(max-width:520px){nav{gap:10px}.hero{padding:24px}}
+</style></head>
+<body>
+<header><nav><div class="logo">Mini<span>Film</span></div><a href="#katalog">Katalog</a><div class="spacer"></div><a class="btn" href="./admin.html" target="_blank" rel="noopener">Yönetici paneli</a></nav></header>
+<main>
+<section class="hero"><h1>İzlemek istediğin şey burada.</h1><p>MiniFilm film ve dizi kataloğuna hoş geldin. Yeni içerikler eklendikçe herkesin kataloğu güncellenir.</p></section>
+<div class="tools"><input id="search" placeholder="Film veya dizi ara…"><select id="filter"><option value="Tümü">Tüm içerikler</option><option>Film</option><option>Dizi</option></select></div>
+<section id="katalog"><h2>Katalog</h2><div id="catalog" class="grid"><div class="empty">Katalog yükleniyor…</div></div></section>
+<p class="hint">Yönetici düzenleme bağlantısı GitHub hesabıyla giriş ve depoya yazma yetkisi gerektirir.</p>
+</main><footer>© <span id="year"></span> MiniFilm</footer>
+<script>
+const DATA_URL='https://raw.githubusercontent.com/iremkosavali78-lab/MiniFilm/main/catalog.json';
+const $=id=>document.getElementById(id);let items=[];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=$('search').value.toLocaleLowerCase('tr'),f=$('filter').value;const shown=items.filter(x=>(f==='Tümü'||x.type===f)&&String(x.title||'').toLocaleLowerCase('tr').includes(q));$('catalog').innerHTML=shown.length?shown.map(x=>'<article class="card"><div class="poster">'+(x.poster_url?'<img src="'+esc(x.poster_url)+'" alt="">':'🎬')+'</div><div class="info"><strong>'+esc(x.title)+'</strong><span class="tag">'+esc(x.type)+'</span>'+(x.video_url?'<a class="btn watch" href="'+esc(x.video_url)+'" target="_blank" rel="noopener">İzle</a>':'')+'</div></article>').join(''):'<div class="empty">Henüz katalogda içerik yok.</div>'}
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('year').textContent=new Date().getFullYear();
+fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{items=Array.isArray(data.items)?data.items:[];render()}).catch(()=>{$('catalog').innerHTML='<div class="empty">Katalog şu anda yüklenemedi. Biraz sonra tekrar dene.</div>'});
+</script></body></html>
