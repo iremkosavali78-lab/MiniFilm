@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101018"><title>MiniFilm Yönetici</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--muted:#aaaaba;--red:#e50914;--line:#292938}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 18px}
+a{color:#fff}.brand{font-size:25px;font-weight:900}.brand span{color:var(--red)}.panel{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+input,select{display:block;width:100%;margin:8px 0 14px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#101019;color:#fff}
+button,.btn{display:inline-block;border:0;border-radius:9px;padding:12px 16px;background:var(--red);color:white;font-weight:700;text-decoration:none;cursor:pointer}
+.secondary{background:#303044}.muted{color:var(--muted);font-size:14px}.item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.item button{float:right;padding:6px 10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}textarea{width:100%;min-height:190px;background:#101019;color:white;border:1px solid var(--line);border-radius:9px;padding:12px}
+</style></head><body><main>
+<div class="brand">Mini<span>Film</span> / Yönetici</div>
+<p class="muted">Bu sayfa içerik listesini hazırlamana yardım eder. Kaydetme işlemi GitHub hesabınla yapılır.</p>
+<section class="panel"><h2>İçerik ekle</h2>
+<label>Film veya dizi adı</label><input id="title" placeholder="Örn. Örnek Film">
+<label>Tür</label><select id="type"><option>Film</option><option>Dizi</option></select>
+<label>Afiş görseli bağlantısı (isteğe bağlı)</label><input id="poster" placeholder="https://...">
+<label>Video bağlantısı (yalnızca paylaşma hakkın olan içerikler)</label><input id="video" placeholder="https://...">
+<button id="add">Listeye ekle</button></section>
+<section class="panel"><h2>Hazırlanan katalog</h2><div id="items" class="muted">Henüz içerik eklenmedi.</div>
+<div class="actions"><button id="copy" class="secondary">JSON'u kopyala</button><a class="btn" href="https://github.com/iremkosavali78-lab/MiniFilm/edit/main/catalog.json" target="_blank" rel="noopener">GitHub'da kaydet</a></div>
+<p class="muted">GitHub'da açılan sayfada catalog.json içeriğini hazırladığın JSON ile değiştirip “Commit changes” seç. Kaydedince sitedeki katalog güncellenir. GitHub hesabında oturum açman ve depoya yazma yetkin olması gerekir.</p>
+<textarea id="json" readonly aria-label="Katalog JSON"></textarea></section>
+<p><a href="./">← MiniFilm kataloğuna dön</a></p>
+</main><script>
+let items=[];
+const $=id=>document.getElementById(id);
+function refresh(){ $('items').innerHTML=items.length?items.map((x,i)=>'<div class="item"><button class="secondary" data-i="'+i+'">Sil</button><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.type)+'</div></div>').join(''):'Henüz içerik eklenmedi.';
+$('json').value=JSON.stringify({items},null,2);
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{items.splice(Number(b.dataset.i),1);refresh()})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('add').onclick=()=>{const title=$('title').value.trim(),video=$('video').value.trim();if(!title||!video){alert('İçerik adı ve video bağlantısı gerekli.');return}if(!/^https?:\/\//i.test(video)){alert('Video bağlantısı http:// veya https:// ile başlamalı.');return}const poster=$('poster').value.trim();if(poster&&!/^https?:\/\//i.test(poster)){alert('Afiş bağlantısı http:// veya https:// ile başlamalı.');return}items.push({title,type:$('type').value,poster_url:poster||null,video_url:video});$('title').value=$('poster').value=$('video').value='';refresh()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').value);alert('JSON kopyalandı. GitHub sayfasına yapıştırabilirsin.')}catch(e){$('json').focus();$('json').select();alert('Metni seçip Kopyala seçeneğine dokun.')}};
+refresh();
+</script></body></html>
