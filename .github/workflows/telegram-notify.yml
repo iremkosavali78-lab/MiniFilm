@@ -26,9 +26,9 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          node <<'NODE'
-          const fs = require('fs');
-          const { execFileSync } = require('child_process');
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
 
           if (!process.env.TELEGRAM_BOT_TOKEN) {
             console.error('Missing TELEGRAM_BOT_TOKEN repository secret.');
