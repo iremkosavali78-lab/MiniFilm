@@ -404,14 +404,6 @@
       "category": "Fantastik · Animasyon",
       "description": "Yaklaşık 8 dakika. Yapım ve yönetmen: Blender Foundation / Andy Goralczyk. Kredi: © Blender Foundation | cloud.blender.org/spring. Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Değişiklik yapılmadı.",
       "video_url": "https://websooty.tech/media/spring/spring-1080p.mp4"
-    },
-    {
-      "id": "minifilm-telegram-test-20261209",
-      "title": "MiniFilm Bildirim Testi",
-      "type": "Film",
-      "category": "Test",
-      "description": "Bu kayıt Telegram botunun çalışmasını denemek için geçici olarak eklenmiştir. İzlenebilir film değildir.",
-      "video_url": ""
     }
   ]
 }
