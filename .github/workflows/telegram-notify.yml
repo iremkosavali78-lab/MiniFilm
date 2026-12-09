@@ -35,21 +35,22 @@ jobs:
             process.exit(1);
           }
 
-          let previous = [];
+          let previousItems = [];
           if (process.env.EVENT_NAME === 'push' && process.env.BEFORE_SHA && !/^0+$/.test(process.env.BEFORE_SHA)) {
             try {
               const raw = execFileSync('git', ['show', process.env.BEFORE_SHA + ':catalog.json'], { encoding: 'utf8' });
-              previous = JSON.parse(raw);
+              previousItems = JSON.parse(raw).items || [];
             } catch (_) {
-              previous = [];
+              previousItems = [];
             }
           }
 
-          const current = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
-          const oldKeys = new Set(previous.map(x => String(x.id ?? x.title ?? x.name ?? '')));
+          const catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
+          const currentItems = catalog.items || [];
+          const oldKeys = new Set(previousItems.map(x => String(x.id ?? x.title ?? x.name ?? '')));
           const added = process.env.EVENT_NAME === 'workflow_dispatch'
-            ? current
-            : current.filter(x => !oldKeys.has(String(x.id ?? x.title ?? x.name ?? '')));
+            ? currentItems
+            : currentItems.filter(x => !oldKeys.has(String(x.id ?? x.title ?? x.name ?? '')));
 
           if (!added.length) {
             console.log('No new catalogue entries to announce.');
