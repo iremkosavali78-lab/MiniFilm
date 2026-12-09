@@ -1,3 +1,22 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "metropolis-1927",
+      "title": "Metropolis",
+      "type": "Film",
+      "category": "Bilim Kurgu",
+      "description": "Fritz Lang'ın 1927 yapımı sessiz bilim kurgu klasiği. Geleceğin dev şehrinde işçiler ve yöneticiler arasındaki uçurum büyürken beklenmedik bir umut doğar.",
+      "poster_url": "https://img.youtube.com/vi/n3C6kVOlt7M/hqdefault.jpg",
+      "video_url": "https://www.youtube.com/watch?v=n3C6kVOlt7M"
+    },
+    {
+      "id": "nosferatu-1922",
+      "title": "Nosferatu",
+      "type": "Film",
+      "category": "Korku",
+      "description": "F. W. Murnau'nun sessiz korku klasiği. Genç bir emlakçı, esrarengiz Kont Orlok'u ziyaret ettiğinde korkunç bir sırrı keşfeder.",
+      "poster_url": "https://img.youtube.com/vi/gzaUWnqWcEc/hqdefault.jpg",
+      "video_url": "https://www.youtube.com/watch?v=gzaUWnqWcEc"
+    }
+  ]
 }
