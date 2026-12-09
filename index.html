@@ -32,6 +32,16 @@ main{max-width:1400px;margin:auto;padding:18px 22px 70px}
 .empty{padding:28px 20px;border:1px dashed #3b3b43;border-radius:16px;color:#aaa;text-align:center;grid-column:1/-1}
 footer{border-top:1px solid #ffffff12;text-align:center;color:#777;padding:28px}
 @media(max-width:650px){header{height:auto}nav{padding:12px 14px;gap:10px;flex-wrap:wrap}.logo{font-size:22px}.navlink{display:none}.search{order:3;width:100%}.pill{padding:9px 12px;font-size:12px}main{padding:12px 14px 50px}.hero{min-height:440px;border-radius:22px;padding:25px}.hero h1{font-size:42px}.rail{grid-auto-columns:145px}.poster{height:215px}.section-head{margin-top:32px}.section-head h2{font-size:22px}}
+
+.player-modal{display:none;position:fixed;inset:0;z-index:50;background:#050609ed;backdrop-filter:blur(10px);padding:18px;align-items:center;justify-content:center}
+.player-modal.open{display:flex}.player-box{width:min(100%,980px);background:#15161d;border:1px solid #ffffff24;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #000}
+.player-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px}.player-top strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-close{border:1px solid #ffffff30;background:#292a32;color:white;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}
+.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch-btn{position:absolute;inset:0;border:0;background:transparent;color:transparent;cursor:pointer}.watch-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-5px}
+.source-panel{margin:42px 0 10px;padding:22px;border:1px solid #ffffff1a;border-radius:20px;background:#14161c}
+.source-panel h2{margin:0 0 8px}.source-panel p{color:var(--muted);margin:0 0 16px}.source-links{display:flex;flex-wrap:wrap;gap:10px}.source-links a{color:#f4dda0;border:1px solid #62543b;background:#211f1b;padding:11px 14px;border-radius:12px;text-decoration:none;font-weight:700}
+@media(max-width:650px){.player-modal{padding:8px}.player-box{border-radius:14px}.player-top{padding:10px}.source-panel{padding:17px}}
 </style>
 </head>
 <body>
@@ -57,15 +67,31 @@ footer{border-top:1px solid #ffffff12;text-align:center;color:#777;padding:28px}
 <section id="devam"><div class="section-head"><h2>İzlemeye Devam Et</h2></div><div class="rail" id="continue"><div class="empty">Henüz izlemeye devam edilecek içerik yok.</div></div></section>
 <section><div class="section-head"><h2>Şu An En Çok İzlenenler</h2></div><div class="rail" id="popular"><div class="empty">İçerikler eklendikçe burada görünecek.</div></div></section>
 <section><div class="section-head"><h2>Tüm İçerikler</h2></div><div class="rail" id="catalog"><div class="empty">Katalog yükleniyor…</div></div></section>
+
+<section class="source-panel"><h2>Ücretsiz ve yasal film kaynakları</h2>
+<p>Bu kaynaklar kendi yayıncılarının sayfalarına yönlendirir. İçeriklerin Türkiye'de izlenebilirliği ve ücretsiz olup olmadığı değişebilir.</p>
+<div class="source-links">
+<a href="https://www.youtube.com/@FreeFilmHeritage" target="_blank" rel="noopener">Free Film Heritage</a>
+<a href="https://www.youtube.com/@freepublicdomainfilms" target="_blank" rel="noopener">Public Domain Films</a>
+<a href="https://whatsonvideo.com/movies/" target="_blank" rel="noopener">Ücretsiz film rehberi</a>
+<a href="https://www.youtube.com/movies" target="_blank" rel="noopener">YouTube Filmler</a>
+</div></section>
 </main>
+<div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-label="Video oynatıcı">
+<div class="player-box"><div class="player-top"><strong id="playerTitle">MiniFilm oynatıcı</strong><button class="player-close" id="playerClose" aria-label="Oynatıcıyı kapat">✕</button></div><div class="player-frame" id="playerFrame"></div></div></div>
 <footer>© <span id="year"></span> MiniFilm · Keyifli seyirler.</footer>
 <script>
 const DATA_URL='./catalog.json';let items=[],active='Tümü';
 const colors=[['#74402e','#17151d'],['#344d62','#141722'],['#704e38','#211923'],['#583d61','#171523'],['#315b45','#111b19'],['#76503d','#251719']];
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function card(x,i){const c=colors[i%colors.length];return '<article class="card"><div class="poster" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+(x.poster_url?'<img src="'+esc(x.poster_url)+'" alt="'+esc(x.title)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1">':'')+'<div class="poster-title">'+esc(x.title)+'</div>'+(x.video_url?'<a class="play" href="'+esc(x.video_url)+'" target="_blank" rel="noopener" aria-label="İzle">▶</a>':'')+'</div><h3>'+esc(x.title)+'</h3><div class="sub">'+esc(x.type||'İçerik')+(x.category?' · '+esc(x.category):'')+'</div></article>'}
+function card(x,i){const c=colors[i%colors.length];return '<article class="card"><div class="poster" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+(x.poster_url?'<img src="'+esc(x.poster_url)+'" alt="'+esc(x.title)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1">':'')+'<div class="poster-title">'+esc(x.title)+'</div>'+(x.video_url?'<button class="play watch-btn" data-play="'+i+'" aria-label="İzle">▶</button>':'')+'</div><h3>'+esc(x.title)+'</h3><div class="sub">'+esc(x.type||'İçerik')+(x.category?' · '+esc(x.category):'')+(x.video_url?' · İzlenebilir':' · Bağlantı bekleniyor')+'</div></article>'}
 function render(){const q=$('search').value.trim().toLocaleLowerCase('tr');let list=items.filter(x=>(active==='Tümü'||x.type===active||x.category===active)&&String(x.title||'').toLocaleLowerCase('tr').includes(q));$('catalog').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Bu aramayla eşleşen içerik yok. Yönetici bölümünden yeni içerik ekleyebilirsin.</div>';let cont=items.filter(x=>x.continue);$('continue').innerHTML=cont.length?cont.map(card).join(''):'<div class="empty">Henüz izlemeye devam edilecek içerik yok.</div>';let pop=[...items].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,12);$('popular').innerHTML=pop.length?pop.map(card).join(''):'<div class="empty">İçerikler eklendikçe burada görünecek.</div>'}
+function youtubeId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return u.pathname.slice(1);if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');if(u.pathname.startsWith('/embed/'))return u.pathname.split('/')[2];if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2]}}catch(e){}return null}
+function playItem(x){if(!x||!x.video_url)return;const id=youtubeId(x.video_url);$('playerTitle').textContent=x.title||'MiniFilm';if(id){$('playerFrame').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" title="'+esc(x.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';$('playerModal').classList.add('open')}else{window.open(x.video_url,'_blank','noopener')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){const x=items[Number(b.dataset.play)];playItem(x)}});
+function closePlayer(){$('playerModal').classList.remove('open');$('playerFrame').innerHTML=''}
+$('playerClose').addEventListener('click',closePlayer);$('playerModal').addEventListener('click',e=>{if(e.target===$('playerModal'))closePlayer()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
 $('search').addEventListener('input',render);$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;active=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});$('year').textContent=new Date().getFullYear();
 fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(d=>{items=Array.isArray(d.items)?d.items:[];render()}).catch(()=>{items=[];render()});
 </script>
