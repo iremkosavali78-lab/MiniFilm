@@ -9,16 +9,16 @@ button,.btn{display:inline-block;border:0;border-radius:9px;padding:12px 16px;ba
 .secondary{background:#303044}.muted{color:var(--muted);font-size:14px}.item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.item button{float:right;padding:6px 10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}textarea{width:100%;min-height:190px;background:#101019;color:white;border:1px solid var(--line);border-radius:9px;padding:12px}
 </style></head><body><main>
 <div class="brand">Mini<span>Film</span> / Yönetici</div>
-<p class="muted">Bu sayfa içerik listesini hazırlamana yardım eder. Kaydetme işlemi GitHub hesabınla yapılır.</p>
+<p class="muted">Bu sayfa MiniFilm kataloğunu hazırlar. Yalnızca yayınlama veya paylaşma hakkın olan videoları ekle. YouTube video bağlantıları MiniFilm oynatıcısında açılır; diğer bağlantılar yeni sekmede açılır.</p>
 <section class="panel"><h2>İçerik ekle</h2>
 <label>Film veya dizi adı</label><input id="title" placeholder="Örn. Örnek Film">
 <label>Tür</label><select id="type"><option>Film</option><option>Dizi</option></select>
 <label>Afiş görseli bağlantısı (isteğe bağlı)</label><input id="poster" placeholder="https://...">
-<label>Video bağlantısı (yalnızca paylaşma hakkın olan içerikler)</label><input id="video" placeholder="https://...">
+<label>Video bağlantısı (YouTube veya izinli video adresi)</label><input id="video" placeholder="https://...">
 <button id="add">Listeye ekle</button></section>
 <section class="panel"><h2>Hazırlanan katalog</h2><div id="items" class="muted">Henüz içerik eklenmedi.</div>
 <div class="actions"><button id="copy" class="secondary">JSON'u kopyala</button><a class="btn" href="https://github.com/iremkosavali78-lab/MiniFilm/edit/main/catalog.json" target="_blank" rel="noopener">GitHub'da kaydet</a></div>
-<p class="muted">GitHub'da açılan sayfada catalog.json içeriğini hazırladığın JSON ile değiştirip “Commit changes” seç. Kaydedince sitedeki katalog güncellenir. GitHub hesabında oturum açman ve depoya yazma yetkin olması gerekir.</p>
+<p class="muted">GitHub'da açılan sayfada catalog.json içeriğini hazırladığın JSON ile değiştirip “Commit changes” seç. Kaydedince sitedeki katalog güncellenir. YouTube bağlantısı eklendiğinde video MiniFilm içindeki oynatıcıda açılır. GitHub hesabında oturum açman ve depoya yazma yetkin olması gerekir.</p>
 <textarea id="json" readonly aria-label="Katalog JSON"></textarea></section>
 <p><a href="./">← MiniFilm kataloğuna dön</a></p>
 </main><script>
