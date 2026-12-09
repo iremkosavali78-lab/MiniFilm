@@ -1,29 +1,11 @@
 {
   "items": [
     {
-      "id": "metropolis-1927",
-      "title": "Metropolis",
-      "type": "Film",
-      "category": "Bilim Kurgu",
-      "description": "Fritz Lang'ın 1927 yapımı sessiz bilim kurgu klasiği. Geleceğin dev şehrinde işçiler ve yöneticiler arasındaki uçurum büyürken beklenmedik bir umut doğar.",
-      "poster_url": "https://img.youtube.com/vi/n3C6kVOlt7M/hqdefault.jpg",
-      "video_url": "https://www.youtube.com/watch?v=n3C6kVOlt7M"
-    },
-    {
-      "id": "nosferatu-1922",
-      "title": "Nosferatu",
-      "type": "Film",
-      "category": "Korku",
-      "description": "F. W. Murnau'nun sessiz korku klasiği. Genç bir emlakçı, esrarengiz Kont Orlok'u ziyaret ettiğinde korkunç bir sırrı keşfeder.",
-      "poster_url": "https://img.youtube.com/vi/gzaUWnqWcEc/hqdefault.jpg",
-      "video_url": "https://www.youtube.com/watch?v=gzaUWnqWcEc"
-    },
-    {
       "id": "kiyametten-donen-kiz",
       "title": "Kıyametten Dönen Kız",
       "type": "Dizi",
       "category": "Sistem & Oyun Dünyası",
-      "description": "Zombi kıyametinin ortasında Chloe, ailesinin ihanetiyle yüzleşirken geçmişe dönme fırsatı bulur. Bu kez hayatta kalmak ve kaderini değiştirmek için mücadele eder. Türkçe dublaj / Türkçe altyazı bilgisi, bölüm videoları eklendikçe güncellenecek.",
+      "description": "Zombi kıyametinin ortasında Chloe, ailesinin ihanetiyle yüzleşirken geçmişe dönme fırsatı bulur. Bu kez hayatta kalmak ve kaderini değiştirmek için mücadele eder.",
       "poster_url": null,
       "episodes": [
         {
@@ -382,6 +364,148 @@
         }
       ],
       "official_url": "https://web.netshort.com/full-episodes/from-the-dead-to-system-queen-2110645424635928577"
+    },
+    {
+      "id": "ucretsiz-yapay-zeka-filmleri",
+      "title": "Ücretsiz Yapay Zekâ Filmleri",
+      "type": "Dizi",
+      "category": "Yapay Zekâ",
+      "description": "Yapay zekâ ile hazırlanmış kısa filmler ve uzun metrajlı hikâyeler. Bölümler, yapımcıların kendi YouTube kanallarındaki ücretsiz ve resmî videolarından oynatılır.",
+      "poster_url": "https://img.youtube.com/vi/_MhKwYjkWFc/hqdefault.jpg",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "THE PROMPTER",
+          "video_url": "https://www.youtube.com/watch?v=_MhKwYjkWFc"
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "UNPROMPTED",
+          "video_url": "https://www.youtube.com/watch?v=ioNkDI9qGsA"
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "Morek",
+          "video_url": "https://www.youtube.com/watch?v=CTV3fFGSrWQ"
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "THE OLDEST THING ALIVE",
+          "video_url": "https://www.youtube.com/watch?v=dK-mupv-SxM"
+        },
+        {
+          "season": 1,
+          "episode": 5,
+          "title": "The First Honest Day",
+          "video_url": "https://www.youtube.com/watch?v=VsRYr4tvJr8"
+        },
+        {
+          "season": 1,
+          "episode": 6,
+          "title": "Camel",
+          "video_url": "https://www.youtube.com/watch?v=m-PcqVxFVJk"
+        },
+        {
+          "season": 1,
+          "episode": 7,
+          "title": "MILO: An Unexpected Friendship",
+          "video_url": "https://www.youtube.com/watch?v=CyZ8xfhajbg"
+        },
+        {
+          "season": 1,
+          "episode": 8,
+          "title": "THE LAST DELIVERY",
+          "video_url": "https://www.youtube.com/watch?v=DnJaEHzMy_4"
+        },
+        {
+          "season": 1,
+          "episode": 9,
+          "title": "WOODNUTS",
+          "video_url": "https://www.youtube.com/watch?v=NLAZubEa6X4"
+        },
+        {
+          "season": 1,
+          "episode": 10,
+          "title": "MORA",
+          "video_url": "https://www.youtube.com/watch?v=mUXpTAdu_8U"
+        },
+        {
+          "season": 1,
+          "episode": 11,
+          "title": "End of Humanity",
+          "video_url": "https://www.youtube.com/watch?v=VBlxAP8hGZ8"
+        },
+        {
+          "season": 1,
+          "episode": 12,
+          "title": "Forever Inside",
+          "video_url": "https://www.youtube.com/watch?v=hD3yx5-27dg"
+        },
+        {
+          "season": 1,
+          "episode": 13,
+          "title": "EDEN: Cyberpunk Western",
+          "video_url": "https://www.youtube.com/watch?v=RYuY_iOrkOs"
+        },
+        {
+          "season": 1,
+          "episode": 14,
+          "title": "The Giant Spoke",
+          "video_url": "https://www.youtube.com/watch?v=jmN7piiEPJo"
+        },
+        {
+          "season": 1,
+          "episode": 15,
+          "title": "What If Aliens Attacked Earth Tomorrow?",
+          "video_url": "https://www.youtube.com/watch?v=b0nc8EoWQRk"
+        },
+        {
+          "season": 1,
+          "episode": 16,
+          "title": "Swamp Witch",
+          "video_url": "https://www.youtube.com/watch?v=3_8ibLIBeVs"
+        },
+        {
+          "season": 1,
+          "episode": 17,
+          "title": "THE LAST STOP",
+          "video_url": "https://www.youtube.com/watch?v=2AGegNK_dAY"
+        },
+        {
+          "season": 1,
+          "episode": 18,
+          "title": "THE WILLOWS",
+          "video_url": "https://www.youtube.com/watch?v=Mor0wmm0bMc"
+        },
+        {
+          "season": 1,
+          "episode": 19,
+          "title": "The Return of the Last King",
+          "video_url": "https://www.youtube.com/watch?v=hHe3r3rz1c0"
+        },
+        {
+          "season": 1,
+          "episode": 20,
+          "title": "END OF THE WORLD: 2026",
+          "video_url": "https://www.youtube.com/watch?v=SE7C8E0EC74"
+        },
+        {
+          "season": 1,
+          "episode": 21,
+          "title": "TARU",
+          "video_url": "https://www.youtube.com/watch?v=rz_sShKmcyw"
+        },
+        {
+          "season": 1,
+          "episode": 22,
+          "title": "Blowing Off Steam",
+          "video_url": "https://www.youtube.com/watch?v=1HLFHki-7tY"
+        }
+      ]
     }
   ]
 }
