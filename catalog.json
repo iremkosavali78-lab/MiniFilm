@@ -506,6 +506,46 @@
           "video_url": "https://www.youtube.com/watch?v=1HLFHki-7tY"
         }
       ]
+    },
+    {
+      "id": "big-buck-bunny",
+      "title": "Big Buck Bunny",
+      "type": "Film",
+      "category": "Animasyon · Komedi",
+      "description": "Yaklaşık 10 dakika. Yapım: Blender Foundation, yönetmen Sacha Goedegebure. Kredi: © copyright 2008, Blender Foundation / www.bigbuckbunny.org. Lisans: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Değişiklik yapılmadı.",
+      "video_url": "https://websooty.tech/media/big-buck-bunny/big-buck-bunny-720p.mp4"
+    },
+    {
+      "id": "sintel",
+      "title": "Sintel",
+      "type": "Film",
+      "category": "Fantastik · Macera",
+      "description": "Yaklaşık 15 dakika. Yapım: Blender Foundation, yönetmen Colin Levy. Kredi: © copyright Blender Foundation | durian.blender.org. Lisans: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Değişiklik yapılmadı.",
+      "video_url": "https://websooty.tech/media/sintel/sintel-720p.mp4"
+    },
+    {
+      "id": "tears-of-steel",
+      "title": "Tears of Steel",
+      "type": "Film",
+      "category": "Bilim Kurgu · Aksiyon",
+      "description": "Yaklaşık 12 dakika. Yapım: Blender Foundation, yönetmen Ian Hubert. Kredi: (CC) Blender Foundation | mango.blender.org. Lisans: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Değişiklik yapılmadı.",
+      "video_url": "https://websooty.tech/media/tears-of-steel/tears-of-steel-720p.mp4"
+    },
+    {
+      "id": "elephants-dream",
+      "title": "Elephants Dream",
+      "type": "Film",
+      "category": "Bilim Kurgu · Animasyon",
+      "description": "Yaklaşık 11 dakika. Yapım: Blender Foundation / Netherlands Media Art Institute, yönetmen Bassam Kurdali. Kredi: (c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org. Lisans: CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/). Değişiklik yapılmadı.",
+      "video_url": "https://websooty.tech/media/elephants-dream/elephants-dream-576p.mp4"
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "type": "Film",
+      "category": "Fantastik · Animasyon",
+      "description": "Yaklaşık 8 dakika. Yapım ve yönetmen: Blender Foundation / Andy Goralczyk. Kredi: © Blender Foundation | cloud.blender.org/spring. Lisans: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Değişiklik yapılmadı.",
+      "video_url": "https://websooty.tech/media/spring/spring-1080p.mp4"
     }
   ]
 }
