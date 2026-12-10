@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iremkosavali78-lab.github.io/MiniFilm/sitemap.xml
